@@ -466,7 +466,7 @@ async function viewWrite(wid) {
       <textarea data-f="did" rows="4" maxlength="3000" placeholder="떠오르는 행동이나 말을 구체적으로 적어 주세요"></textarea>
       <label>그 모습이 당신이나 주변, 일에 어떤 영향을 주었나요?</label>
       <textarea data-f="impact" rows="3" maxlength="2000" placeholder="그 덕분에 달라진 것, 느낀 것"></textarea>
-      <label>그 장면에 드러난 ${N}님의 강점을 한두 단어로 표현한다면? <span class="muted">(선택)</span></label>
+      <label>그 장면에 드러난 ${N}님의 강점을 한두 단어로 표현한다면?</label>
       <input type="text" data-f="word" maxlength="60" placeholder="예: 침착함, 끝까지 믿어 주는 마음">
     </div>`;
   }
@@ -474,8 +474,8 @@ async function viewWrite(wid) {
   $app.innerHTML = `<div class="wrap">
     ${header(`${name}님이 가장 빛났던 순간을 들려주세요`)}
     <div class="card soft">
-      <p><b>${N}님</b>은 지금 <b>'최고의 나 성찰'</b> 활동을 하고 있습니다. 주변 사람들의 기억 속에서 '내가 최고였던 모습'을 찾아보는 활동이에요.</p>
-      <p>${N}님이 가장 빛났던 순간, 최고의 모습을 보여 준 장면을 떠올려 보세요. 그때 무엇을 했는지, 그것이 어떤 변화를 만들었는지 구체적으로 적어 주시면 됩니다. 칭찬하는 말을 여러 개 늘어놓기보다 <b>실제로 있었던 장면 하나</b>가 훨씬 큰 도움이 됩니다.</p>
+      <p><b>${N}님</b>은 지금 더 좋은 자신의 모습을 찾는 작업을 하고 있습니다. 주변 사람들의 기억 속에서 '자신이 최고였던 모습'을 찾아보는 활동이에요.</p>
+      <p>${N}님이 가장 빛났던 순간, 최고의 모습을 보여 준 장면을 떠올려 보세요. 그때 무엇을 했는지, 그것이 어떤 변화를 만들었는지 구체적으로 적어 주시면 됩니다. 칭찬하는 말보다 <b>실제로 있었던 장면 하나</b>가 훨씬 큰 도움이 됩니다.</p>
       <p class="small muted" style="margin:0">이야기 한두 개면 충분하고, 10분 정도 걸립니다.${p.deadline ? ` <b>${fmtDeadline(p.deadline)}</b>까지 부탁드려요.` : ''}</p>
     </div>
     <details class="card">
@@ -501,7 +501,7 @@ async function viewWrite(wid) {
       <div id="stories"></div>
       <div class="row"><button type="button" class="btn ghost" id="addStory">＋ 이야기 하나 더 쓰기</button></div>
       <div class="card" style="margin-top:18px">
-        <p class="small muted" style="margin-bottom:12px">🔒 작성한 글은 암호화되어 저장되며, <b>${N}님과 담당 코치만</b> 읽을 수 있습니다. 익명을 고르면 이름은 저장되지 않지만, 관계와 내용으로 누구인지 짐작될 수는 있습니다.</p>
+        <p class="small muted" style="margin-bottom:12px">🔒 작성한 글은 암호화되어 저장되며, <b>${N}님과 담당 코치만</b> 읽을 수 있습니다. 익명을 고르면 이름은 저장되지 않습니다.</p>
         <button class="btn block" type="submit" id="wBtn">보내기</button>
         <p class="small muted center" id="wMsg" style="margin:10px 0 0"></p>
       </div>
@@ -557,6 +557,13 @@ async function viewWrite(wid) {
     if (!stories.length || !stories[0].did) { msg.textContent = `'그때 ${name}님은 무엇을 했나요?'를 적어 주세요.`; const t = qs('.story-card [data-f=did]'); if (t) t.focus(); return; }
     const bad = stories.findIndex(s => !s.did);
     if (bad >= 0) { msg.textContent = `이야기 ${bad + 1}의 '무엇을 했나요?'를 적거나 그 이야기를 빼 주세요.`; return; }
+    const noWord = stories.findIndex(s => !s.word);
+    if (noWord >= 0) {
+      msg.textContent = stories.length > 1 ? `이야기 ${noWord + 1}의 강점 한마디를 적어 주세요.` : '강점 한마디를 적어 주세요.';
+      const cards = qsa('.story-card').filter(c => qsa('[data-f]', c).some(el => el.value.trim()));
+      const t = cards[noWord] && qs('[data-f=word]', cards[noWord]); if (t) t.focus();
+      return;
+    }
     clearTimeout(dT);
     qs('#wBtn').disabled = true; msg.textContent = '보내는 중…';
     try {
@@ -653,7 +660,7 @@ async function viewClient(cid) {
   /* ── 1. 받은 이야기 ── */
   function inviteText() {
     return `안녕하세요, ${client.name}입니다.
-요즘 '최고의 나 성찰'이라는 활동을 하고 있어요. 제가 가장 저다웠던 순간, 최고의 모습이었던 장면을 당신의 기억으로 듣고 싶습니다.
+저는 요즘 더 나은 사람이 되고자 노력하고 있습니다. 이를 위해 당신의 도움이 필요합니다. 제가 가장 저다웠던 순간, 최고의 모습이었던 장면을 당신의 기억으로 듣고 싶습니다.
 
 떠오르는 장면 한두 가지면 충분하고 10분 정도 걸려요. 이름을 밝히지 않고 쓰셔도 괜찮습니다.${client.deadline ? `\n${fmtDeadline(client.deadline)}까지 부탁드려도 될까요?` : ''}
 
