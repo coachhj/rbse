@@ -1,0 +1,37 @@
+{
+  "rules": {
+    "rbse": {
+      "coach": {
+        "$h": {
+          ".read": true,
+          ".write": true
+        }
+      },
+      "clients": {
+        "$cid": {
+          ".read": true,
+          ".write": true
+        }
+      },
+      "pub": {
+        "$wid": {
+          ".read": true,
+          ".write": "!data.exists() || root.child('rbse/clients/' + newData.child('del').val() + '/wid').val() === $wid",
+          "deadline": {
+            ".write": "root.child('rbse/pub/' + $wid + '/pub').exists()"
+          }
+        }
+      },
+      "resp": {
+        "$wid": {
+          ".read": true,
+          ".write": "!newData.exists() && root.child('rbse/pub/' + $wid + '/del').exists()",
+          "$rid": {
+            ".write": "!data.exists() && root.child('rbse/pub/' + $wid + '/pub').exists() && !root.child('rbse/pub/' + $wid + '/del').exists()",
+            ".validate": "newData.hasChildren(['v', 'epk', 'iv', 'ct', 'at']) && newData.child('ct').isString() && newData.child('ct').val().length < 100000"
+          }
+        }
+      }
+    }
+  }
+}

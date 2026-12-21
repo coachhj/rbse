@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>최고의 나 성찰 | RBSE</title>
+<meta name="description" content="Reflected Best Self Exercise — 주변 사람들의 이야기로 찾는 최고의 나">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#f6f4ef; --card:#fff; --ink:#1f2a26; --muted:#6b756f; --line:#e2ded4;
+  --accent:#2f5d50; --accent-d:#234a3f; --accent-2:#e7efe9; --warm:#a8692a; --warm-2:#f8efe3; --danger:#b04a3c;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; line-height:1.65; font-size:16px; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere}
+.wrap{max-width:780px; margin:0 auto; padding:22px 16px 90px}
+.brand{font-size:13px; letter-spacing:.04em; color:var(--accent); font-weight:600}
+h1{font-size:26px; line-height:1.35; margin:6px 0 8px}
+h2{font-size:19px; margin:0 0 10px}
+h3{font-size:16px; margin:0 0 6px}
+p{margin:0 0 10px}
+.lead{color:var(--muted); font-size:16px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin:14px 0}
+.card.soft{background:var(--accent-2); border-color:#d3e1d7}
+.card.warm{background:var(--warm-2); border-color:#ecdcc4}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.row.between{justify-content:space-between}
+.row.end{justify-content:flex-end}
+.grow{flex:1 1 auto}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; padding:10px 16px; border-radius:10px; font:inherit; font-weight:600; font-size:15px; cursor:pointer; text-decoration:none; line-height:1.3}
+.btn:hover{background:var(--accent-d)}
+.btn.ghost{background:#fff; color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-2)}
+.btn.sm{padding:6px 11px; font-size:14px; border-radius:8px}
+.btn.danger{background:#fff; color:var(--danger); border-color:#e2b8b1}
+.btn.danger:hover{background:#fbefed}
+.btn:disabled{opacity:.5; cursor:default}
+.btn.block{width:100%}
+label{display:block; font-weight:600; margin:14px 0 6px}
+label .muted{font-weight:400}
+input[type=text],input[type=password],input[type=number],input[type=date],textarea,select{width:100%; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; font-size:16px; background:#fff; color:var(--ink)}
+textarea{resize:vertical; min-height:84px}
+input:focus,textarea:focus,select:focus{outline:2px solid #9fc1b0; border-color:var(--accent)}
+.radio-row{display:flex; gap:10px; flex-wrap:wrap}
+.radio-row label{font-weight:500; margin:0; display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:10px; padding:10px 14px; background:#fff; cursor:pointer}
+.radio-row input{accent-color:var(--accent); width:18px; height:18px}
+.pill{display:inline-block; font-size:13px; padding:3px 10px; border-radius:99px; background:var(--accent-2); color:var(--accent); font-weight:600; white-space:nowrap}
+.pill.warm{background:var(--warm-2); color:var(--warm)}
+.pill.gray{background:#eeece7; color:var(--muted)}
+.bar{height:8px; background:#ebe8e1; border-radius:99px; overflow:hidden; margin:10px 0 4px}
+.bar>i{display:block; height:100%; background:var(--accent); border-radius:99px}
+.tabs{position:sticky; top:0; z-index:5; background:var(--bg); display:flex; gap:4px; overflow-x:auto; padding:8px 0; margin:6px 0 4px; border-bottom:1px solid var(--line)}
+.tab{border:0; background:transparent; font:inherit; font-size:15px; font-weight:600; color:var(--muted); padding:8px 12px; border-radius:8px; cursor:pointer; white-space:nowrap}
+.tab.on{background:var(--accent); color:#fff}
+.tab .num{font-size:12px; opacity:.8; margin-right:3px}
+.resp{background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; margin:14px 0}
+.resp-h{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:baseline; margin-bottom:6px}
+.story{border-left:3px solid var(--accent); padding:4px 0 4px 14px; margin:14px 0}
+.story-n{font-size:13px; font-weight:700; color:var(--accent); margin-bottom:4px}
+.story dl{margin:0}
+.story dt{font-size:13px; color:var(--muted); font-weight:600; margin-top:8px}
+.story dd{margin:2px 0 0}
+.chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+.addbox{background:var(--accent-2); border-radius:10px; padding:12px 14px; margin-top:10px}
+.addbox label{margin-top:8px}
+.ev{margin:10px 0; padding:10px 12px 10px 14px; background:#faf8f3; border-left:3px solid var(--warm); border-radius:0 8px 8px 0; position:relative; padding-right:36px}
+.ev cite{display:block; font-style:normal; font-size:13px; color:var(--muted); margin-top:4px}
+.ev .x{position:absolute; right:6px; top:6px; border:0; background:transparent; color:var(--muted); font-size:18px; cursor:pointer; line-height:1; padding:4px}
+.theme input.t-title{font-weight:700; font-size:17px}
+.save-state{font-size:13px; color:var(--muted)}
+.steps{counter-reset:s; list-style:none; padding:0; margin:8px 0 0}
+.steps li{counter-increment:s; position:relative; padding-left:34px; margin:10px 0}
+.steps li::before{content:counter(s); position:absolute; left:0; top:1px; width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center}
+details summary{cursor:pointer; font-weight:600; color:var(--accent)}
+.example{background:#faf8f3; border-radius:10px; padding:12px 14px; margin-top:10px; font-size:15px}
+.example b{color:var(--muted); font-size:13px; display:block; margin-top:6px}
+.center{text-align:center}
+.big-ok{font-size:44px; line-height:1}
+#toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:#1f2a26; color:#fff; padding:10px 18px; border-radius:99px; font-size:15px; opacity:0; pointer-events:none; transition:.25s; z-index:50; max-width:90vw; text-align:center}
+#toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+.loading{padding:60px 0; text-align:center; color:var(--muted)}
+.client-name{font-size:18px; font-weight:700}
+
+/* 인쇄용 시트 */
+.sheet{background:#fff; border:1px solid var(--line); border-radius:6px; padding:40px 44px; margin:14px 0; box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.sheet .s-brand{font-size:12px; letter-spacing:.08em; color:var(--accent); font-weight:600; text-transform:uppercase}
+.sheet h1{font-size:28px; margin:6px 0 2px}
+.sheet .s-meta{color:var(--muted); font-size:14px; padding-bottom:16px; border-bottom:2px solid var(--accent); margin-bottom:22px}
+.sheet h2{font-size:15px; color:var(--accent); letter-spacing:.02em; margin:26px 0 10px}
+.sheet .portrait{font-size:16.5px; line-height:1.85; white-space:pre-wrap}
+.sheet table{width:100%; border-collapse:collapse; font-size:14px}
+.sheet th,.sheet td{border-bottom:1px solid var(--line); padding:9px 8px; vertical-align:top; text-align:left}
+.sheet th{font-size:13px; color:var(--muted); font-weight:600; border-bottom:1px solid #cfcabd}
+.sheet td.t{font-weight:700; width:24%}
+.sheet td ul{margin:0; padding-left:16px}
+.sheet .next{white-space:pre-wrap}
+.sheet .s-foot{margin-top:30px; padding-top:10px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); display:flex; justify-content:space-between}
+@media (max-width:560px){ .sheet{padding:24px 18px} h1{font-size:23px} }
+@media print{
+  @page{size:A4; margin:16mm 14mm}
+  body{background:#fff}
+  .no-print,#toast{display:none!important}
+  .wrap{max-width:none; padding:0}
+  .sheet{border:0; box-shadow:none; padding:0; margin:0}
+  .sheet tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="loading">불러오는 중…</div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script>
+(function () {
+'use strict';
+
+/* ───────── 설정 ───────── */
+const CFG = window.RBSE_CONFIG || {};
+let DB = String(CFG.databaseURL || '').trim().replace(/\/+$/, '');
+if (/YOUR-PROJECT/.test(DB)) DB = '';
+const $app = document.getElementById('app');
+const ID_RE = /^[A-Za-z0-9]{10,40}$/;
+const RELATIONS = ['직장 동료', '상사', '후배·팀원', '가족', '친구', '고객·파트너', '선생님·멘토', '기타'];
+const MAX_STORIES = 3;
+
+/* ───────── 도구 ───────── */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nl2br = s => esc(s).replace(/\n/g, '<br>');
+const qs = (sel, el) => (el || document).querySelector(sel);
+const qsa = (sel, el) => Array.from((el || document).querySelectorAll(sel));
+
+function rid(n) {
+  n = n || 22;
+  const a = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+  const b = crypto.getRandomValues(new Uint8Array(n));
+  let s = '';
+  for (let i = 0; i < b.length; i++) s += a[b[i] % a.length];
+  return s;
+}
+function store(kind) {
+  return {
+    get(k) { try { return window[kind].getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { window[kind].setItem(k, v); } catch (e) {} },
+    del(k) { try { window[kind].removeItem(k); } catch (e) {} }
+  };
+}
+const SS = store('sessionStorage');
+const LS = store('localStorage');
+
+let toastT;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('on'), 2200);
+}
+async function copyText(text, okMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e2) {}
+    document.body.removeChild(ta);
+  }
+  toast(okMsg || '복사했어요');
+}
+function pad(n) { return String(n).padStart(2, '0'); }
+function fmtDate(ts) { if (!ts) return ''; const d = new Date(ts); return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`; }
+function fmtDeadline(s) { if (!s) return ''; const [y, m, d] = s.split('-').map(Number); return `${m}월 ${d}일`; }
+function ddayLabel(s) {
+  if (!s) return '';
+  const [y, m, d] = s.split('-').map(Number);
+  const end = new Date(y, m - 1, d);
+  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.round((end - today) / 86400000);
+  if (diff > 0) return `D-${diff}`;
+  if (diff === 0) return 'D-day';
+  return '마감';
+}
+async function sha256hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function baseURL() { return location.origin + location.pathname; }
+function clientLink(cid) { return `${baseURL()}#/me/${cid}`; }
+function writeLink(wid) { return `${baseURL()}#/w/${wid}`; }
+
+/* ───────── 데이터베이스 (Firebase REST, API 키 없이 databaseURL만 사용) ───────── */
+async function db(method, path, body, query) {
+  if (!DB) throw new Error('NO_DB');
+  const opt = { method };
+  if (body !== undefined) opt.body = JSON.stringify(body);
+  const r = await fetch(`${DB}/rbse/${path}.json${query || ''}`, opt);
+  if (!r.ok) throw new Error('DB_' + r.status);
+  return r.json();
+}
+const dbGet = (p, q) => db('GET', p, undefined, q);
+const dbPut = (p, b) => db('PUT', p, b);
+const dbPatch = (p, b) => db('PATCH', p, b);
+const dbPost = (p, b) => db('POST', p, b);
+const dbDel = p => db('DELETE', p);
+
+/* ───────── 암호화 (응답은 고객 화면에서만 풀 수 있음) ───────── */
+const EC = { name: 'ECDH', namedCurve: 'P-256' };
+const AES = { name: 'AES-GCM', length: 256 };
+function buf2b64(buf) { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+function b642buf(b) { const s = atob(b); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+function cleanJwk(j) { const o = { kty: j.kty, crv: j.crv, x: j.x, y: j.y }; if (j.d) o.d = j.d; return o; }
+async function makeKeys() {
+  const k = await crypto.subtle.generateKey(EC, true, ['deriveKey']);
+  return { pub: cleanJwk(await crypto.subtle.exportKey('jwk', k.publicKey)), priv: cleanJwk(await crypto.subtle.exportKey('jwk', k.privateKey)) };
+}
+async function sealFor(pubJwk, obj) {
+  const pub = await crypto.subtle.importKey('jwk', cleanJwk(pubJwk), EC, false, []);
+  const eph = await crypto.subtle.generateKey(EC, true, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'ECDH', public: pub }, eph.privateKey, AES, false, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
+  return { v: 1, epk: cleanJwk(await crypto.subtle.exportKey('jwk', eph.publicKey)), iv: buf2b64(iv), ct: buf2b64(ct) };
+}
+async function importPriv(jwk) { return crypto.subtle.importKey('jwk', cleanJwk(jwk), EC, false, ['deriveKey']); }
+async function openWith(privKey, rec) {
+  const epk = await crypto.subtle.importKey('jwk', cleanJwk(rec.epk), EC, false, []);
+  const key = await crypto.subtle.deriveKey({ name: 'ECDH', public: epk }, privKey, AES, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b642buf(rec.iv) }, key, b642buf(rec.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+/* ───────── 공통 화면 조각 ───────── */
+function header(title, sub) {
+  return `<div class="brand">최고의 나 성찰 (RBSE)</div><h1>${esc(title)}</h1>${sub ? `<p class="lead">${sub}</p>` : ''}`;
+}
+function showError(msg) {
+  $app.innerHTML = `<div class="wrap">${header('잠시 문제가 생겼어요')}<div class="card"><p>${msg}</p><a class="btn ghost" href="#/">처음으로</a></div></div>`;
+}
+function dbErrorMsg(e) {
+  if (String(e && e.message) === 'NO_DB') return 'config.js 파일에 Firebase databaseURL을 넣어 주세요.';
+  if (String(e && e.message) === 'DB_401') return '데이터베이스 접근이 거부되었습니다. Firebase 규칙(database.rules.json)이 적용되었는지 확인해 주세요.';
+  return '데이터베이스에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+}
+function progressHTML(n, target) {
+  const pct = target ? Math.min(100, Math.round(n / target * 100)) : 0;
+  return `<div class="bar"><i style="width:${pct}%"></i></div><div class="small muted">받은 응답 <b style="color:var(--ink)">${n}</b> / 목표 ${target || '-'}명</div>`;
+}
+
+/* ───────── 라우터 ───────── */
+let leaveHook = null;
+function route() {
+  if (leaveHook) { try { leaveHook(); } catch (e) {} leaveHook = null; }
+  window.scrollTo(0, 0);
+  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  if (parts[0] === 'coach') return viewCoach();
+  if (parts[0] === 'me' && ID_RE.test(parts[1] || '')) return viewClient(parts[1]);
+  if (parts[0] === 'w' && ID_RE.test(parts[1] || '')) return viewWrite(parts[1]);
+  return viewHome();
+}
+window.addEventListener('hashchange', route);
+
+/* ═════════ 첫 화면 ═════════ */
+function viewHome() {
+  document.title = '최고의 나 성찰 | RBSE';
+  $app.innerHTML = `<div class="wrap">
+    ${header('최고의 나 성찰', '주변 사람들이 기억하는 \'내가 가장 빛났던 순간\'을 모아, 최고의 나를 발견하는 활동입니다.')}
+    <div class="card">
+      <h2>이렇게 진행됩니다</h2>
+      <ol class="steps">
+        <li><b>이야기 요청</b> — 고객이 동료, 가족, 친구 등 10~20명에게 글쓰기 링크를 보냅니다.</li>
+        <li><b>이야기 수집</b> — 응답자는 고객이 최고였던 장면을 구체적으로 씁니다. 실명이나 익명 중 고를 수 있습니다.</li>
+        <li><b>테마 찾기</b> — 고객이 이야기를 읽으며 반복되는 강점을 테마로 묶습니다.</li>
+        <li><b>베스트 셀프 초상</b> — 테마를 엮어 '최고일 때의 나'를 글로 쓰고, 한 장으로 인쇄합니다.</li>
+      </ol>
+    </div>
+    <p class="small muted">이 활동은 미시간대 긍정조직연구센터(Roberts, Dutton, Spreitzer, Quinn 등)의 Reflected Best Self Exercise를 바탕으로 합니다.</p>
+    <a class="btn" href="#/coach">코치 대시보드</a>
+  </div>`;
+}
+
+/* ═════════ 코치 대시보드 ═════════ */
+function viewCoach() {
+  document.title = '코치 대시보드 | RBSE';
+  const h = SS.get('rbse_coach');
+  if (h) return coachDash(h);
+  $app.innerHTML = `<div class="wrap">
+    ${header('코치 대시보드', '코치 암호를 입력하세요.')}
+    <form class="card" id="loginForm" autocomplete="off">
+      <label for="pw">코치 암호 <span class="muted">(6자 이상)</span></label>
+      <input type="password" id="pw" minlength="6" required>
+      <div id="confirmBox" hidden>
+        <div class="card warm" style="margin:14px 0 0">
+          <p><b>이 암호로 된 대시보드가 아직 없습니다.</b></p>
+          <p class="small">새로 만들려면 같은 암호를 한 번 더 입력하세요. 암호는 어디에도 저장되지 않아 잊으면 되찾을 수 없으니 따로 적어 두세요.</p>
+          <label for="pw2">암호 확인</label>
+          <input type="password" id="pw2">
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px"><button class="btn" type="submit" id="loginBtn">들어가기</button></div>
+      <p class="small muted" id="loginMsg" style="margin-top:10px"></p>
+    </form>
+  </div>`;
+  const form = qs('#loginForm');
+  let pendingHash = null;
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    const pw = qs('#pw').value;
+    const msg = qs('#loginMsg');
+    if (pw.length < 6) { msg.textContent = '암호는 6자 이상으로 해 주세요.'; return; }
+    qs('#loginBtn').disabled = true;
+    try {
+      const hh = await sha256hex('rbse-coach-v1|' + pw);
+      if (pendingHash) {
+        if (pendingHash !== hh || qs('#pw2').value !== pw) { msg.textContent = '두 암호가 다릅니다. 다시 확인해 주세요.'; return; }
+        await dbPut(`coach/${hh}/meta`, { createdAt: Date.now() });
+        SS.set('rbse_coach', hh); coachDash(hh); return;
+      }
+      const meta = await dbGet(`coach/${hh}/meta`);
+      if (meta) { SS.set('rbse_coach', hh); coachDash(hh); return; }
+      pendingHash = hh;
+      qs('#confirmBox').hidden = false;
+      qs('#pw').readOnly = true;
+      qs('#loginBtn').textContent = '새 대시보드 만들기';
+      qs('#pw2').focus();
+    } catch (e) {
+      msg.textContent = dbErrorMsg(e);
+    } finally {
+      const lb = qs('#loginBtn'); if (lb) lb.disabled = false;
+    }
+  };
+}
+
+async function coachDash(h) {
+  const today = new Date();
+  $app.innerHTML = `<div class="wrap">
+    <div class="row between"><div>${header('코치 대시보드')}</div><button class="btn sm ghost" id="logout">로그아웃</button></div>
+    <form class="card" id="newForm" autocomplete="off">
+      <h2>새 고객 만들기</h2>
+      <label for="nName">고객 이름 <span class="muted">(응답자에게 보이는 이름)</span></label>
+      <input type="text" id="nName" maxlength="30" placeholder="예: 김지은" required>
+      <div class="row" style="align-items:flex-start">
+        <div class="grow" style="flex-basis:140px"><label for="nTarget">목표 응답 수</label><input type="number" id="nTarget" min="1" max="50" value="10"></div>
+        <div class="grow" style="flex-basis:180px"><label for="nDeadline">마감일 <span class="muted">(선택)</span></label><input type="date" id="nDeadline"></div>
+      </div>
+      <div class="row" style="margin-top:16px"><button class="btn" type="submit" id="nBtn">만들기</button></div>
+    </form>
+    <div class="row between" style="margin-top:26px"><h2 style="margin:0">고객 목록</h2><button class="btn sm ghost" id="reload">새로고침</button></div>
+    <p class="small muted">고객에게는 <b>고객 링크</b>를 보내세요. 고객은 그 화면에서 글쓰기 링크와 초대 문구를 복사해 주변에 보냅니다.</p>
+    <div id="list"><div class="loading">불러오는 중…</div></div>
+  </div>`;
+  const d7 = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
+  qs('#nDeadline').value = `${d7.getFullYear()}-${pad(d7.getMonth() + 1)}-${pad(d7.getDate())}`;
+  qs('#logout').onclick = () => { SS.del('rbse_coach'); viewCoach(); };
+  qs('#reload').onclick = () => loadList();
+
+  qs('#newForm').onsubmit = async ev => {
+    ev.preventDefault();
+    const name = qs('#nName').value.trim();
+    const target = Math.max(1, Math.min(50, parseInt(qs('#nTarget').value, 10) || 10));
+    const deadline = qs('#nDeadline').value || '';
+    if (!name) return;
+    qs('#nBtn').disabled = true;
+    try {
+      const cid = rid(24), wid = rid(20);
+      const keys = await makeKeys();
+      const createdAt = Date.now();
+      await dbPut(`clients/${cid}`, { name, wid, target, deadline, createdAt, priv: keys.priv });
+      await dbPut(`pub/${wid}`, { name, pub: keys.pub, deadline });
+      await dbPut(`coach/${h}/clients/${cid}`, { name, wid, target, deadline, createdAt });
+      qs('#nName').value = '';
+      toast(`${name} 님을 만들었어요`);
+      loadList();
+    } catch (e) { alert(dbErrorMsg(e)); }
+    finally { qs('#nBtn').disabled = false; }
+  };
+
+  async function loadList() {
+    const box = qs('#list');
+    try {
+      const idx = (await dbGet(`coach/${h}/clients`)) || {};
+      const rows = Object.entries(idx).map(([cid, c]) => Object.assign({ cid }, c)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (!rows.length) { box.innerHTML = `<div class="card center muted">아직 고객이 없습니다. 위에서 첫 고객을 만들어 보세요.</div>`; return; }
+      const counts = await Promise.all(rows.map(r => dbGet(`resp/${r.wid}`, '?shallow=true').then(x => x ? Object.keys(x).length : 0).catch(() => 0)));
+      box.innerHTML = rows.map((r, i) => {
+        const dd = ddayLabel(r.deadline);
+        return `<div class="card" data-cid="${esc(r.cid)}">
+          <div class="row between">
+            <div><span class="client-name">${esc(r.name)}</span> <span class="small muted">· ${fmtDate(r.createdAt)} 시작</span></div>
+            ${r.deadline ? `<span class="pill ${dd === '마감' ? 'gray' : 'warm'}">${fmtDeadline(r.deadline)} 마감 · ${dd}</span>` : ''}
+          </div>
+          ${progressHTML(counts[i], r.target)}
+          <div class="row" style="margin-top:12px">
+            <a class="btn sm" href="#/me/${esc(r.cid)}" target="_blank" rel="noopener">고객 화면 열기</a>
+            <button class="btn sm ghost" data-act="cl">고객 링크 복사</button>
+            <button class="btn sm ghost" data-act="wl">글쓰기 링크 복사</button>
+            <button class="btn sm ghost" data-act="edit">목표·마감 수정</button>
+            <button class="btn sm danger" data-act="del">삭제</button>
+          </div>
+        </div>`;
+      }).join('');
+      qsa('[data-act]', box).forEach(btn => {
+        btn.onclick = async () => {
+          const cid = btn.closest('[data-cid]').dataset.cid;
+          const r = rows.find(x => x.cid === cid);
+          const act = btn.dataset.act;
+          if (act === 'cl') return copyText(clientLink(cid), '고객 링크를 복사했어요');
+          if (act === 'wl') return copyText(writeLink(r.wid), '글쓰기 링크를 복사했어요');
+          if (act === 'edit') {
+            const t = prompt('목표 응답 수', r.target || 10);
+            if (t === null) return;
+            const dl = prompt('마감일 (예: 2027-01-15, 비우면 마감 없음)', r.deadline || '');
+            if (dl === null) return;
+            if (dl && !/^\d{4}-\d{2}-\d{2}$/.test(dl.trim())) { alert('마감일은 2027-01-15 형식으로 입력해 주세요.'); return; }
+            const target = Math.max(1, Math.min(50, parseInt(t, 10) || r.target || 10));
+            const deadline = dl.trim();
+            try {
+              await dbPatch(`clients/${cid}`, { target, deadline });
+              await dbPatch(`coach/${h}/clients/${cid}`, { target, deadline });
+              await dbPut(`pub/${r.wid}/deadline`, deadline || null);
+              toast('수정했어요'); loadList();
+            } catch (e) { alert(dbErrorMsg(e)); }
+            return;
+          }
+          if (act === 'del') {
+            if (!confirm(`${r.name} 님의 자료를 모두 삭제할까요?\n받은 이야기, 테마, 초상이 모두 지워지며 되돌릴 수 없습니다.`)) return;
+            const steps = [
+              () => dbPut(`pub/${r.wid}`, { del: cid }),
+              () => dbDel(`resp/${r.wid}`),
+              () => dbDel(`clients/${cid}`),
+              () => dbDel(`coach/${h}/clients/${cid}`)
+            ];
+            for (const s of steps) { try { await s(); } catch (e) {} }
+            toast('삭제했어요'); loadList();
+          }
+        };
+      });
+    } catch (e) {
+      box.innerHTML = `<div class="card">${esc(dbErrorMsg(e))}</div>`;
+    }
+  }
+  loadList();
+}
+
+/* ═════════ 응답자 글쓰기 화면 ═════════ */
+async function viewWrite(wid) {
+  document.title = '이야기 들려주기 | RBSE';
+  $app.innerHTML = `<div class="loading">불러오는 중…</div>`;
+  let p;
+  try { p = await dbGet(`pub/${wid}`); } catch (e) { return showError(esc(dbErrorMsg(e))); }
+  if (!p || p.del || !p.pub) return showError('링크가 올바르지 않거나 이미 종료된 활동입니다. 링크를 보낸 분께 확인해 주세요.');
+  const name = p.name;
+  const N = esc(name);
+  document.title = `${name}님의 최고의 순간 | RBSE`;
+  const draftKey = 'rbse_draft_' + wid;
+
+  function storyBlock(i) {
+    return `<div class="card story-card" data-i="${i}">
+      <div class="row between"><h3>이야기 ${i + 1}</h3>${i > 0 ? `<button type="button" class="btn sm danger" data-rm="${i}">이 이야기 빼기</button>` : ''}</div>
+      <label>언제, 어떤 상황이었나요?</label>
+      <textarea data-f="when" rows="2" maxlength="1500" placeholder="예: 작년 가을, 팀 프로젝트가 마감 직전에 크게 틀어졌을 때"></textarea>
+      <label>그때 ${N}님은 무엇을 했나요?</label>
+      <textarea data-f="did" rows="4" maxlength="3000" placeholder="떠오르는 행동이나 말을 구체적으로 적어 주세요"></textarea>
+      <label>그 모습이 당신이나 주변, 일에 어떤 영향을 주었나요?</label>
+      <textarea data-f="impact" rows="3" maxlength="2000" placeholder="그 덕분에 달라진 것, 느낀 것"></textarea>
+      <label>그 장면에 드러난 ${N}님의 강점을 한두 단어로 표현한다면? <span class="muted">(선택)</span></label>
+      <input type="text" data-f="word" maxlength="60" placeholder="예: 침착함, 끝까지 믿어 주는 마음">
+    </div>`;
+  }
+
+  $app.innerHTML = `<div class="wrap">
+    ${header(`${name}님이 가장 빛났던 순간을 들려주세요`)}
+    <div class="card soft">
+      <p><b>${N}님</b>은 지금 <b>'최고의 나 성찰'</b> 활동을 하고 있습니다. 주변 사람들의 기억 속에서 '내가 최고였던 모습'을 찾아보는 활동이에요.</p>
+      <p>${N}님이 가장 빛났던 순간, 최고의 모습을 보여 준 장면을 떠올려 보세요. 그때 무엇을 했는지, 그것이 어떤 변화를 만들었는지 구체적으로 적어 주시면 됩니다. 칭찬하는 말을 여러 개 늘어놓기보다 <b>실제로 있었던 장면 하나</b>가 훨씬 큰 도움이 됩니다.</p>
+      <p class="small muted" style="margin:0">이야기 한두 개면 충분하고, 10분 정도 걸립니다.${p.deadline ? ` <b>${fmtDeadline(p.deadline)}</b>까지 부탁드려요.` : ''}</p>
+    </div>
+    <details class="card">
+      <summary>작성 예시 보기</summary>
+      <div class="example">
+        <b>상황</b>작년 가을, 고객사 발표를 이틀 앞두고 핵심 자료가 통째로 틀렸다는 걸 알게 됐을 때.
+        <b>한 일</b>다들 당황해서 서로 탓하기 시작했는데, 지은 님이 화이트보드에 남은 일을 하나씩 적고 "이것만 오늘 밤에 끝내면 됩니다"라며 역할을 나눴어요. 본인은 가장 어려운 분석 부분을 맡았고요.
+        <b>영향</b>분위기가 금방 가라앉고 다들 자기 일에 집중했어요. 저도 그날 '위기 때 사람을 모으는 법'을 배웠습니다. 발표는 무사히 끝났어요.
+        <b>강점 한마디</b>위기 속 침착함, 판을 정리하는 힘
+      </div>
+    </details>
+    <form id="wForm" autocomplete="off">
+      <div class="card">
+        <label style="margin-top:0">이름을 밝힐까요?</label>
+        <div class="radio-row">
+          <label><input type="radio" name="anon" value="0" checked> 이름을 밝히고 쓸게요</label>
+          <label><input type="radio" name="anon" value="1"> 익명으로 쓸게요</label>
+        </div>
+        <div id="nameBox"><label for="wName">내 이름</label><input type="text" id="wName" maxlength="30" placeholder="예: 박민수"></div>
+        <label for="wRel">${N}님과의 관계</label>
+        <select id="wRel"><option value="">선택해 주세요</option>${RELATIONS.map(r => `<option>${esc(r)}</option>`).join('')}</select>
+      </div>
+      <div id="stories"></div>
+      <div class="row"><button type="button" class="btn ghost" id="addStory">＋ 이야기 하나 더 쓰기</button></div>
+      <div class="card" style="margin-top:18px">
+        <p class="small muted" style="margin-bottom:12px">🔒 작성한 글은 암호화되어 저장되며, <b>${N}님과 담당 코치만</b> 읽을 수 있습니다. 익명을 고르면 이름은 저장되지 않지만, 관계와 내용으로 누구인지 짐작될 수는 있습니다.</p>
+        <button class="btn block" type="submit" id="wBtn">보내기</button>
+        <p class="small muted center" id="wMsg" style="margin:10px 0 0"></p>
+      </div>
+    </form>
+  </div>`;
+
+  let count = 1;
+  const storiesEl = qs('#stories');
+  function renderStories(values) {
+    storiesEl.innerHTML = Array.from({ length: count }, (_, i) => storyBlock(i)).join('');
+    (values || []).forEach((v, i) => { qsa(`.story-card[data-i="${i}"] [data-f]`).forEach(el => { el.value = (v && v[el.dataset.f]) || ''; }); });
+    qs('#addStory').style.display = count >= MAX_STORIES ? 'none' : '';
+    qsa('[data-rm]').forEach(b => b.onclick = () => {
+      const vals = readStories(); vals.splice(+b.dataset.rm, 1); count--; renderStories(vals); saveDraft();
+    });
+  }
+  function readStories() {
+    return qsa('.story-card').map(card => {
+      const o = {}; qsa('[data-f]', card).forEach(el => { o[el.dataset.f] = el.value.trim(); }); return o;
+    });
+  }
+  function isAnon() { return qs('input[name=anon]:checked').value === '1'; }
+  function syncAnon() { qs('#nameBox').hidden = isAnon(); }
+  function saveDraft() {
+    if (!qs('#wForm')) return;
+    LS.set(draftKey, JSON.stringify({ anon: isAnon(), name: qs('#wName').value, rel: qs('#wRel').value, stories: readStories() }));
+  }
+  // 임시 저장 불러오기
+  let draft = null;
+  try { draft = JSON.parse(LS.get(draftKey) || 'null'); } catch (e) {}
+  if (draft && Array.isArray(draft.stories) && draft.stories.length) {
+    count = Math.min(MAX_STORIES, draft.stories.length);
+    renderStories(draft.stories);
+    qs(`input[name=anon][value="${draft.anon ? 1 : 0}"]`).checked = true;
+    qs('#wName').value = draft.name || '';
+    qs('#wRel').value = draft.rel || '';
+  } else renderStories();
+  syncAnon();
+
+  qsa('input[name=anon]').forEach(r => r.onchange = () => { syncAnon(); saveDraft(); });
+  let dT;
+  qs('#wForm').addEventListener('input', () => { clearTimeout(dT); dT = setTimeout(saveDraft, 500); });
+  qs('#addStory').onclick = () => { const vals = readStories(); count = Math.min(MAX_STORIES, count + 1); renderStories(vals); qs(`.story-card[data-i="${count - 1}"] textarea`).focus(); };
+
+  qs('#wForm').onsubmit = async ev => {
+    ev.preventDefault();
+    const msg = qs('#wMsg');
+    const anon = isAnon();
+    const wname = qs('#wName').value.trim();
+    const relation = qs('#wRel').value;
+    const stories = readStories().filter(s => s.when || s.did || s.impact || s.word);
+    if (!anon && !wname) { msg.textContent = '이름을 적거나 \'익명으로 쓸게요\'를 골라 주세요.'; qs('#wName').focus(); return; }
+    if (!stories.length || !stories[0].did) { msg.textContent = `'그때 ${name}님은 무엇을 했나요?'를 적어 주세요.`; const t = qs('.story-card [data-f=did]'); if (t) t.focus(); return; }
+    const bad = stories.findIndex(s => !s.did);
+    if (bad >= 0) { msg.textContent = `이야기 ${bad + 1}의 '무엇을 했나요?'를 적거나 그 이야기를 빼 주세요.`; return; }
+    clearTimeout(dT);
+    qs('#wBtn').disabled = true; msg.textContent = '보내는 중…';
+    try {
+      const at = Date.now();
+      const sealed = await sealFor(p.pub, { anon, name: anon ? '' : wname, relation, stories, at });
+      sealed.at = at;
+      await dbPost(`resp/${wid}`, sealed);
+      LS.del(draftKey);
+      $app.innerHTML = `<div class="wrap">${header('고맙습니다')}
+        <div class="card center">
+          <div class="big-ok">🌿</div>
+          <p style="margin-top:14px">들려주신 이야기가 <b>${N}님</b>에게 잘 전해졌습니다.<br>${N}님이 자신의 가장 좋은 모습을 발견하는 데 소중한 선물이 될 거예요.</p>
+          <p class="small muted">다른 장면이 더 떠오르면 언제든 한 번 더 쓰셔도 됩니다.</p>
+          <button class="btn ghost" id="again">이야기 하나 더 보내기</button>
+        </div></div>`;
+      qs('#again').onclick = () => viewWrite(wid);
+      window.scrollTo(0, 0);
+    } catch (e) {
+      msg.textContent = '보내지 못했어요. 작성한 내용은 이 기기에 임시 저장되어 있으니 잠시 후 다시 눌러 주세요.';
+      qs('#wBtn').disabled = false;
+    }
+  };
+}
+
+/* ═════════ 고객 화면 ═════════ */
+async function viewClient(cid) {
+  $app.innerHTML = `<div class="loading">불러오는 중…</div>`;
+  let client;
+  try { client = await dbGet(`clients/${cid}`); } catch (e) { return showError(esc(dbErrorMsg(e))); }
+  if (!client || !client.wid) return showError('링크가 올바르지 않거나 삭제된 활동입니다. 담당 코치에게 확인해 주세요.');
+  document.title = `${client.name}님의 최고의 나 성찰`;
+  const privKey = await importPriv(client.priv);
+  const S = {
+    tab: SS.get('rbse_tab_' + cid) || 'stories',
+    resps: [], failed: 0,
+    syn: normSyn(client.synthesis)
+  };
+
+  function normSyn(s) {
+    s = s || {};
+    const arr = v => Array.isArray(v) ? v.filter(Boolean) : (v ? Object.values(v) : []);
+    return {
+      themes: arr(s.themes).map(t => ({ id: t.id || rid(8), title: t.title || '', meaning: t.meaning || '', ev: arr(t.ev) })),
+      portrait: s.portrait || '', next: s.next || '', updatedAt: s.updatedAt || 0
+    };
+  }
+  async function loadResps() {
+    const raw = (await dbGet(`resp/${client.wid}`)) || {};
+    const out = []; let failed = 0;
+    for (const [k, rec] of Object.entries(raw)) {
+      try { const d = await openWith(privKey, rec); out.push({ rid: k, at: rec.at || d.at || 0, d }); } catch (e) { failed++; }
+    }
+    out.sort((a, b) => a.at - b.at);
+    S.resps = out; S.failed = failed;
+  }
+  function who(r) { return r.d.anon ? '익명 응답자' : (r.d.name || '이름 없음'); }
+  function srcLabel(r) { return [who(r), r.d.relation].filter(Boolean).join(' · '); }
+
+  /* 저장 */
+  let saveT = null, dirty = false;
+  function setSaveState(t) { qsa('.save-state').forEach(el => el.textContent = t); }
+  function scheduleSave() { dirty = true; setSaveState('저장 중…'); clearTimeout(saveT); saveT = setTimeout(flush, 700); }
+  async function flush() {
+    clearTimeout(saveT);
+    if (!dirty) return;
+    dirty = false;
+    S.syn.updatedAt = Date.now();
+    try { await dbPut(`clients/${cid}/synthesis`, S.syn); setSaveState('저장됨 ✓'); }
+    catch (e) { dirty = true; setSaveState('저장 실패 — 연결 확인 후 다시 시도합니다'); saveT = setTimeout(flush, 4000); }
+  }
+  window.onbeforeunload = () => (dirty ? '저장되지 않은 내용이 있어요' : undefined);
+  leaveHook = () => { flush(); window.onbeforeunload = null; };
+
+  try { await loadResps(); } catch (e) { return showError(esc(dbErrorMsg(e))); }
+
+  const TABS = [['stories', '받은 이야기'], ['themes', '테마 찾기'], ['portrait', '베스트 셀프'], ['print', '인쇄']];
+  function shell() {
+    const dd = ddayLabel(client.deadline);
+    $app.innerHTML = `<div class="wrap">
+      <div class="no-print">
+        ${header(`${client.name}님의 최고의 나 성찰`)}
+        <div class="row" style="gap:10px">
+          ${client.deadline ? `<span class="pill ${dd === '마감' ? 'gray' : 'warm'}">${fmtDeadline(client.deadline)} 마감 · ${dd}</span>` : ''}
+          <span class="pill">응답 ${S.resps.length}명</span>
+        </div>
+        <nav class="tabs">${TABS.map(([k, t], i) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-tab="${k}"><span class="num">${i + 1}</span>${t}</button>`).join('')}</nav>
+      </div>
+      <div id="pane"></div>
+    </div>`;
+    qsa('[data-tab]').forEach(b => b.onclick = () => { flush(); S.tab = b.dataset.tab; SS.set('rbse_tab_' + cid, S.tab); shell(); window.scrollTo(0, 0); });
+    ({ stories: paneStories, themes: paneThemes, portrait: panePortrait, print: panePrint })[S.tab]();
+  }
+
+  /* ── 1. 받은 이야기 ── */
+  function inviteText() {
+    return `안녕하세요, ${client.name}입니다.
+요즘 '최고의 나 성찰'이라는 활동을 하고 있어요. 제가 가장 저다웠던 순간, 최고의 모습이었던 장면을 당신의 기억으로 듣고 싶습니다.
+
+떠오르는 장면 한두 가지면 충분하고 10분 정도 걸려요. 이름을 밝히지 않고 쓰셔도 괜찮습니다.${client.deadline ? `\n${fmtDeadline(client.deadline)}까지 부탁드려도 될까요?` : ''}
+
+${writeLink(client.wid)}
+
+고맙습니다.`;
+  }
+  function paneStories() {
+    const pane = qs('#pane');
+    const n = S.resps.length;
+    pane.innerHTML = `
+      <details class="card soft" ${n < (client.target || 10) ? 'open' : ''}>
+        <summary>주변에 이야기 요청하기</summary>
+        ${progressHTML(n, client.target)}
+        <p class="small" style="margin-top:12px">직장 동료, 가족, 친구, 고객처럼 <b>서로 다른 관계</b>의 사람들에게 보내면 다양한 모습이 모입니다. 아래 문구를 고쳐 써도 좋아요.</p>
+        <textarea id="inv" rows="9">${esc(inviteText())}</textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sm" id="copyInv">초대 문구 복사</button>
+          <button class="btn sm ghost" id="copyLink">글쓰기 링크만 복사</button>
+        </div>
+      </details>
+      <div class="row between" style="margin-top:22px">
+        <h2 style="margin:0">받은 이야기 <span class="muted small">${n}명</span></h2>
+        <button class="btn sm ghost" id="refresh">새 이야기 확인</button>
+      </div>
+      ${S.failed ? `<p class="small" style="color:var(--danger)">읽을 수 없는 응답이 ${S.failed}건 있습니다.</p>` : ''}
+      ${n ? `<p class="small muted">천천히 읽으면서, 반복해서 보이는 모습이 있으면 <b>[테마에 담기]</b>로 모아 보세요.</p>` : `<div class="card center muted">아직 도착한 이야기가 없어요. 위의 초대 문구를 주변에 보내 보세요.</div>`}
+      <div id="respList">${S.resps.map((r, i) => respHTML(r, i)).join('')}</div>`;
+    qs('#copyInv').onclick = () => copyText(qs('#inv').value, '초대 문구를 복사했어요');
+    qs('#copyLink').onclick = () => copyText(writeLink(client.wid), '글쓰기 링크를 복사했어요');
+    qs('#refresh').onclick = async () => {
+      const b = qs('#refresh'); b.disabled = true; b.textContent = '확인 중…';
+      try { const before = S.resps.length; await loadResps(); shell(); toast(S.resps.length > before ? `새 이야기 ${S.resps.length - before}개가 도착했어요` : '새 이야기는 아직 없어요'); }
+      catch (e) { toast('불러오지 못했어요'); b.disabled = false; b.textContent = '새 이야기 확인'; }
+    };
+    qsa('[data-add]').forEach(b => b.onclick = () => openAddBox(b));
+  }
+  function themesOf(ridv, s) { return S.syn.themes.filter(t => t.ev.some(e => e.rid === ridv && e.s === s)); }
+  function respHTML(r, i) {
+    const d = r.d;
+    return `<article class="resp">
+      <div class="resp-h"><div><b>${esc(who(r))}</b>${d.relation ? ` <span class="muted">· ${esc(d.relation)}</span>` : ''}</div><span class="small muted">응답 ${i + 1} · ${fmtDate(r.at)}</span></div>
+      ${(d.stories || []).map((s, j) => {
+        const ts = themesOf(r.rid, j);
+        return `<div class="story">
+          ${(d.stories || []).length > 1 ? `<div class="story-n">이야기 ${j + 1}</div>` : ''}
+          <dl>
+            ${s.when ? `<dt>상황</dt><dd>${nl2br(s.when)}</dd>` : ''}
+            ${s.did ? `<dt>그때 한 일</dt><dd>${nl2br(s.did)}</dd>` : ''}
+            ${s.impact ? `<dt>그것이 준 영향</dt><dd>${nl2br(s.impact)}</dd>` : ''}
+            ${s.word ? `<dt>강점 한마디</dt><dd><b>${esc(s.word)}</b></dd>` : ''}
+          </dl>
+          <div class="chips">${ts.map(t => `<span class="pill">${esc(t.title || '이름 없는 테마')}</span>`).join('')}</div>
+          <div style="margin-top:10px"><button class="btn sm ghost" data-add="${i}:${j}">＋ 테마에 담기</button></div>
+          <div class="addbox" hidden></div>
+        </div>`;
+      }).join('')}
+    </article>`;
+  }
+  function openAddBox(btn) {
+    const [i, j] = btn.dataset.add.split(':').map(Number);
+    const r = S.resps[i]; const s = r.d.stories[j];
+    const box = btn.parentElement.nextElementSibling;
+    if (!box.hidden) { box.hidden = true; return; }
+    const opts = S.syn.themes.map(t => `<option value="${esc(t.id)}">${esc(t.title || '이름 없는 테마')}</option>`).join('');
+    box.innerHTML = `
+      <label style="margin-top:0">어느 테마에 담을까요?</label>
+      <select class="selT">${opts}<option value="__new" ${S.syn.themes.length ? '' : 'selected'}>＋ 새 테마 만들기</option></select>
+      <div class="newT"><label>새 테마 이름</label><input type="text" class="newTitle" maxlength="60" placeholder="예: 위기 때 판을 정리하는 사람"></div>
+      <label>근거로 남길 문장 <span class="muted">(핵심만 남기고 줄여도 좋아요)</span></label>
+      <textarea class="exc" rows="3">${esc(s.did || s.when || '')}</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn sm ok">담기</button><button class="btn sm ghost cancel">취소</button></div>`;
+    box.hidden = false;
+    const sel = qs('.selT', box), newT = qs('.newT', box);
+    const sync = () => { newT.hidden = sel.value !== '__new'; };
+    sel.onchange = sync; sync();
+    qs('.cancel', box).onclick = () => { box.hidden = true; };
+    qs('.ok', box).onclick = () => {
+      const text = qs('.exc', box).value.trim();
+      if (!text) { toast('근거 문장을 적어 주세요'); return; }
+      let theme;
+      if (sel.value === '__new') {
+        const title = qs('.newTitle', box).value.trim();
+        if (!title) { toast('새 테마 이름을 적어 주세요'); qs('.newTitle', box).focus(); return; }
+        theme = { id: rid(8), title, meaning: '', ev: [] };
+        S.syn.themes.push(theme);
+      } else theme = S.syn.themes.find(t => t.id === sel.value);
+      theme.ev.push({ rid: r.rid, s: j, text, src: srcLabel(r) });
+      scheduleSave();
+      box.hidden = true;
+      const chips = btn.parentElement.previousElementSibling;
+      chips.innerHTML = themesOf(r.rid, j).map(t => `<span class="pill">${esc(t.title || '이름 없는 테마')}</span>`).join('');
+      toast(`'${theme.title}'에 담았어요`);
+    };
+  }
+
+  /* ── 2. 테마 찾기 ── */
+  function paneThemes() {
+    const pane = qs('#pane');
+    pane.innerHTML = `
+      <div class="card soft">
+        <h2>테마 찾기</h2>
+        <ol class="steps small">
+          <li>받은 이야기를 모두 천천히 읽습니다. 마음에 남는 장면에 [테마에 담기]를 누르세요.</li>
+          <li>여러 사람의 이야기에서 <b>반복되는 행동이나 강점</b>을 하나의 테마로 묶습니다. 보통 4~7개가 나옵니다.</li>
+          <li>테마마다 <b>'이것이 내게 주는 의미'</b>를 적어 봅니다. 몰랐던 모습, 당연하게 여겼던 강점도 좋습니다.</li>
+        </ol>
+      </div>
+      <div class="row between"><span class="save-state"></span><button class="btn sm" id="addTheme">＋ 새 테마</button></div>
+      <div id="themeList"></div>
+      <div class="card warm" style="margin-top:26px">
+        <h3>AI로 놓친 테마 확인하기 <span class="muted small">(선택)</span></h3>
+        <p class="small">먼저 직접 테마를 찾아본 뒤에 쓰기를 권합니다. 아래 버튼을 누르면 분석 요청문과 모든 이야기가 함께 복사됩니다. Claude 같은 AI 대화창에 붙여 넣으면, 내가 찾은 테마와 비교해 놓친 부분을 짚어 줍니다. 응답자 이름은 빼고 번호로만 복사됩니다.</p>
+        <button class="btn sm ghost" id="copyAI" ${S.resps.length ? '' : 'disabled'}>AI 분석용 글 복사</button>
+      </div>`;
+    renderThemeList();
+    qs('#addTheme').onclick = () => {
+      S.syn.themes.push({ id: rid(8), title: '', meaning: '', ev: [] });
+      scheduleSave(); renderThemeList();
+      const ins = qsa('.t-title'); if (ins.length) ins[ins.length - 1].focus();
+    };
+    qs('#copyAI').onclick = () => copyText(aiPrompt(), 'AI 분석용 글을 복사했어요');
+  }
+  function renderThemeList() {
+    const box = qs('#themeList');
+    const th = S.syn.themes;
+    if (!th.length) { box.innerHTML = `<div class="card center muted">아직 테마가 없어요. '받은 이야기'에서 [테마에 담기]를 누르거나 [＋ 새 테마]로 시작하세요.</div>`; return; }
+    box.innerHTML = th.map((t, i) => `<div class="card theme" data-id="${esc(t.id)}">
+      <input type="text" class="t-title" maxlength="60" value="${esc(t.title)}" placeholder="테마 이름 (예: 위기 때 판을 정리하는 사람)">
+      <div style="margin-top:6px">
+        ${t.ev.length ? t.ev.map((e, k) => `<blockquote class="ev">${nl2br(e.text)}<cite>— ${esc(e.src || '')}</cite><button class="x" data-rmev="${k}" title="근거 빼기" aria-label="근거 빼기">×</button></blockquote>`).join('')
+        : `<p class="small muted" style="margin:10px 0">'받은 이야기' 탭에서 [테마에 담기]를 눌러 근거를 모아 보세요.</p>`}
+      </div>
+      <label>이 테마가 내게 주는 의미</label>
+      <textarea class="t-meaning" rows="3" placeholder="이 모습은 나에게 어떤 의미인가요? 언제 이런 내가 나오나요?">${esc(t.meaning)}</textarea>
+      <div class="row between" style="margin-top:10px">
+        <span class="small muted">근거 ${t.ev.length}개 · ${new Set(t.ev.map(e => e.rid)).size}명</span>
+        <div class="row">
+          <button class="btn sm ghost" data-mv="-1" ${i === 0 ? 'disabled' : ''} aria-label="위로">↑</button>
+          <button class="btn sm ghost" data-mv="1" ${i === th.length - 1 ? 'disabled' : ''} aria-label="아래로">↓</button>
+          <button class="btn sm danger" data-deltheme>테마 삭제</button>
+        </div>
+      </div>
+    </div>`).join('');
+    qsa('.theme', box).forEach(card => {
+      const t = th.find(x => x.id === card.dataset.id);
+      qs('.t-title', card).oninput = e => { t.title = e.target.value; scheduleSave(); };
+      qs('.t-meaning', card).oninput = e => { t.meaning = e.target.value; scheduleSave(); };
+      qsa('[data-rmev]', card).forEach(b => b.onclick = () => { t.ev.splice(+b.dataset.rmev, 1); scheduleSave(); renderThemeList(); });
+      qsa('[data-mv]', card).forEach(b => b.onclick = () => {
+        const i = th.indexOf(t), j = i + (+b.dataset.mv);
+        if (j < 0 || j >= th.length) return;
+        th.splice(i, 1); th.splice(j, 0, t); scheduleSave(); renderThemeList();
+      });
+      qs('[data-deltheme]', card).onclick = () => {
+        if (!confirm(`'${t.title || '이름 없는 테마'}' 테마를 삭제할까요?`)) return;
+        th.splice(th.indexOf(t), 1); scheduleSave(); renderThemeList();
+      };
+    });
+  }
+  function aiPrompt() {
+    const lines = [];
+    lines.push(`다음은 '최고의 나 성찰(Reflected Best Self Exercise)' 활동에서 ${client.name}님의 주변 사람들이 쓴 이야기입니다. 각 이야기는 ${client.name}님이 최고의 모습을 보였던 장면입니다.`);
+    lines.push('');
+    lines.push('아래 순서로 정리해 주세요.');
+    lines.push('1. 여러 이야기에서 반복해서 나타나는 강점과 행동 패턴을 테마로 묶어 주세요(4~7개).');
+    lines.push('2. 테마마다 근거가 된 응답 번호와 핵심 장면을 짧게 적어 주세요.');
+    lines.push('3. 한 번만 나왔지만 의미 있어 보이는 강점도 따로 알려 주세요.');
+    lines.push('4. 해석을 단정하지 말고, 테마마다 본인이 스스로 확인해 볼 질문을 하나씩 덧붙여 주세요.');
+    lines.push('형식: 표(테마 | 근거 | 스스로 확인해 볼 질문)');
+    const mine = S.syn.themes.filter(t => t.title.trim());
+    if (mine.length) {
+      lines.push('');
+      lines.push(`참고로 ${client.name}님이 먼저 찾은 테마는 다음과 같습니다. 이것과 비교해 놓친 테마나 다르게 볼 만한 부분도 알려 주세요.`);
+      mine.forEach(t => lines.push(`- ${t.title.trim()}`));
+    }
+    lines.push('');
+    lines.push('[이야기]');
+    S.resps.forEach((r, i) => {
+      lines.push('');
+      lines.push(`응답 ${i + 1}${r.d.relation ? ` (${r.d.relation})` : ''}`);
+      (r.d.stories || []).forEach((s, j) => {
+        if ((r.d.stories || []).length > 1) lines.push(`이야기 ${j + 1}`);
+        if (s.when) lines.push(`- 상황: ${s.when}`);
+        if (s.did) lines.push(`- 한 일: ${s.did}`);
+        if (s.impact) lines.push(`- 영향: ${s.impact}`);
+        if (s.word) lines.push(`- 강점 한마디: ${s.word}`);
+      });
+    });
+    return lines.join('\n');
+  }
+
+  /* ── 3. 나의 베스트 셀프 ── */
+  function panePortrait() {
+    const pane = qs('#pane');
+    const th = S.syn.themes.filter(t => t.title.trim());
+    pane.innerHTML = `
+      <div class="card soft">
+        <h2>나의 베스트 셀프 초상</h2>
+        <p class="small">찾은 테마들을 엮어 <b>'최고일 때의 나'</b>를 2~4문단으로 써 보세요. 이야기 속 장면을 한두 개 넣으면 더 생생해집니다.</p>
+        <p class="small" style="margin:0">시작 문장 예: <i>"나는 최고일 때, 혼란스러운 상황에서도 사람들을 차분하게 모으고 다음 걸음을 보여 주는 사람이다."</i></p>
+      </div>
+      ${th.length ? `<div class="chips" style="margin:6px 0 4px">${th.map(t => `<span class="pill">${esc(t.title)}</span>`).join('')}</div>` : `<p class="small muted">아직 정리한 테마가 없어요. '테마 찾기'를 먼저 해 보면 쓰기가 훨씬 쉽습니다.</p>`}
+      <label for="portrait">최고일 때의 나</label>
+      <textarea id="portrait" rows="14" placeholder="나는 최고일 때…">${esc(S.syn.portrait)}</textarea>
+      <label for="next">이 모습을 더 자주 꺼내기 위해 해 볼 일 <span class="muted">(일, 관계, 일상에서)</span></label>
+      <textarea id="next" rows="5" placeholder="예: 팀이 흔들릴 때 내가 먼저 상황을 정리해 공유한다.">${esc(S.syn.next)}</textarea>
+      <div class="row between" style="margin-top:10px"><span class="save-state"></span><button class="btn sm ghost" id="toPrint">인쇄 미리보기 →</button></div>`;
+    qs('#portrait').oninput = e => { S.syn.portrait = e.target.value; scheduleSave(); };
+    qs('#next').oninput = e => { S.syn.next = e.target.value; scheduleSave(); };
+    qs('#toPrint').onclick = () => { qs('[data-tab=print]').click(); };
+  }
+
+  /* ── 4. 인쇄·PDF ── */
+  function panePrint() {
+    const pane = qs('#pane');
+    const th = S.syn.themes.filter(t => t.title.trim() || t.ev.length);
+    const people = new Set(S.resps.map(r => r.rid)).size;
+    pane.innerHTML = `
+      <div class="card soft no-print">
+        <p class="small" style="margin-bottom:10px">아래 한 장이 인쇄됩니다. PDF로 남기려면 인쇄 창에서 <b>'PDF로 저장'</b>을 고르세요. 휴대폰에서는 브라우저 메뉴의 공유 또는 인쇄를 이용하세요.</p>
+        <button class="btn" id="doPrint">인쇄 / PDF로 저장</button>
+      </div>
+      <section class="sheet">
+        <div class="s-brand">Reflected Best Self</div>
+        <h1>${esc(client.name)}님의 베스트 셀프</h1>
+        <div class="s-meta">${fmtDate(Date.now())} · 주변 ${people}명의 이야기에서</div>
+        <h2>최고일 때의 나</h2>
+        <div class="portrait">${S.syn.portrait.trim() ? esc(S.syn.portrait.trim()) : '<span class="muted">(아직 쓰지 않았어요. \'나의 베스트 셀프\' 탭에서 써 주세요.)</span>'}</div>
+        ${th.length ? `<h2>나를 보여 주는 테마</h2>
+        <table><thead><tr><th>테마</th><th>주변 사람들의 이야기</th><th>나에게 주는 의미</th></tr></thead><tbody>
+          ${th.map(t => `<tr><td class="t">${esc(t.title || '이름 없는 테마')}</td><td>${t.ev.length ? `<ul>${t.ev.slice(0, 3).map(e => `<li>${esc(e.text.length > 110 ? e.text.slice(0, 108) + '…' : e.text)}</li>`).join('')}</ul>` : ''}</td><td>${nl2br(t.meaning)}</td></tr>`).join('')}
+        </tbody></table>` : ''}
+        ${S.syn.next.trim() ? `<h2>이 모습을 더 자주 꺼내기 위해</h2><div class="next">${esc(S.syn.next.trim())}</div>` : ''}
+        <div class="s-foot"><span>최고의 나 성찰 (Reflected Best Self Exercise)</span></div>
+      </section>`;
+    qs('#doPrint').onclick = () => window.print();
+  }
+
+  shell();
+}
+
+route();
+})();
+</script>
+</body>
+</html>
