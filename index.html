@@ -599,7 +599,8 @@ async function viewClient(cid) {
   const S = {
     tab: SS.get('rbse_tab_' + cid) || 'stories',
     resps: [], failed: 0,
-    syn: normSyn(client.synthesis)
+    syn: normSyn(client.synthesis),
+    invDraft: null /* 저장하지 않은 초대 문구 수정 */
   };
 
   function normSyn(s) {
@@ -634,7 +635,7 @@ async function viewClient(cid) {
     try { await dbPut(`clients/${cid}/synthesis`, S.syn); setSaveState('저장됨 ✓'); }
     catch (e) { dirty = true; setSaveState('저장 실패 — 연결 확인 후 다시 시도합니다'); saveT = setTimeout(flush, 4000); }
   }
-  window.onbeforeunload = () => (dirty ? '저장되지 않은 내용이 있어요' : undefined);
+  window.onbeforeunload = () => (dirty || S.invDraft !== null ? '저장되지 않은 내용이 있어요' : undefined);
   leaveHook = () => { flush(); window.onbeforeunload = null; };
 
   try { await loadResps(); } catch (e) { return showError(esc(dbErrorMsg(e))); }
@@ -668,6 +669,34 @@ ${writeLink(client.wid)}
 
 고맙습니다.`;
   }
+  /* 고객이 저장한 문구가 있으면 그 문구, 없으면 기본 문구 */
+  function savedInvite() { return (client.invite && client.invite.text) || inviteText(); }
+  function inviteNote() {
+    if (S.invDraft !== null) return '저장하지 않은 수정 내용이 있어요.';
+    const v = client.invite;
+    if (!v || !v.text) return '';
+    if ((v.deadline || '') !== (client.deadline || '')) return `저장한 뒤 마감일이 ${client.deadline ? `${fmtDeadline(client.deadline)}로 ` : ''}바뀌었어요. 문구 속 날짜를 확인해 주세요.`;
+    return '저장됨 ✓ 문구를 모두 지우고 저장하면 처음 문구로 돌아갑니다.';
+  }
+  async function saveInvite() {
+    const b = qs('#saveInv'), inv = qs('#inv');
+    const text = inv.value;
+    const rec = text.trim() && text !== inviteText() ? { text, deadline: client.deadline || '', at: Date.now() } : null;
+    b.disabled = true;
+    try {
+      await dbPut(`clients/${cid}/invite`, rec);
+      client.invite = rec;
+      /* 저장하는 동안 더 고친 내용은 그대로 둔다 */
+      const cur = qs('#inv');
+      if (S.invDraft === null || S.invDraft === text) {
+        S.invDraft = null;
+        if (cur) cur.value = savedInvite();
+      }
+      const note = qs('#invNote'); if (note) note.textContent = inviteNote();
+      toast(rec ? '수정한 문구를 저장했어요' : '처음 문구로 저장했어요');
+    } catch (e) { toast('저장하지 못했어요. 잠시 후 다시 눌러 주세요'); }
+    finally { b.disabled = false; }
+  }
   function paneStories() {
     const pane = qs('#pane');
     const n = S.resps.length;
@@ -676,8 +705,10 @@ ${writeLink(client.wid)}
         <summary>주변에 이야기 요청하기</summary>
         ${progressHTML(n, client.target)}
         <p class="small" style="margin-top:12px">직장 동료, 가족, 친구, 고객처럼 <b>서로 다른 관계</b>의 사람들에게 보내면 다양한 모습이 모입니다. 아래 문구를 고쳐 써도 좋아요.</p>
-        <textarea id="inv" rows="9">${esc(inviteText())}</textarea>
+        <textarea id="inv" rows="9">${esc(S.invDraft !== null ? S.invDraft : savedInvite())}</textarea>
+        <p class="small muted" id="invNote" aria-live="polite" style="margin:6px 0 0">${esc(inviteNote())}</p>
         <div class="row" style="margin-top:10px">
+          <button class="btn sm ghost" id="saveInv">수정 사항 저장</button>
           <button class="btn sm" id="copyInv">초대 문구 복사</button>
           <button class="btn sm ghost" id="copyLink">글쓰기 링크만 복사</button>
         </div>
@@ -689,6 +720,8 @@ ${writeLink(client.wid)}
       ${S.failed ? `<p class="small" style="color:var(--danger)">읽을 수 없는 응답이 ${S.failed}건 있습니다.</p>` : ''}
       ${n ? `<p class="small muted">천천히 읽으면서, 반복해서 보이는 모습이 있으면 <b>[테마에 담기]</b>로 모아 보세요.</p>` : `<div class="card center muted">아직 도착한 이야기가 없어요. 위의 초대 문구를 주변에 보내 보세요.</div>`}
       <div id="respList">${S.resps.map((r, i) => respHTML(r, i)).join('')}</div>`;
+    qs('#inv').oninput = e => { S.invDraft = e.target.value === savedInvite() ? null : e.target.value; qs('#invNote').textContent = inviteNote(); };
+    qs('#saveInv').onclick = saveInvite;
     qs('#copyInv').onclick = () => copyText(qs('#inv').value, '초대 문구를 복사했어요');
     qs('#copyLink').onclick = () => copyText(writeLink(client.wid), '글쓰기 링크를 복사했어요');
     qs('#refresh').onclick = async () => {
