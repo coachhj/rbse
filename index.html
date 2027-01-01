@@ -234,8 +234,8 @@ async function openWith(privKey, rec) {
 }
 
 /* ───────── 공통 화면 조각 ───────── */
-function header(title, sub) {
-  return `<div class="brand">최고의 나 성찰 (RBSE)</div><h1>${esc(title)}</h1>${sub ? `<p class="lead">${sub}</p>` : ''}`;
+function header(title, sub, noBrand) {
+  return `${noBrand ? '' : '<div class="brand">최고의 나 성찰 (RBSE)</div>'}<h1>${esc(title)}</h1>${sub ? `<p class="lead">${sub}</p>` : ''}`;
 }
 function showError(msg) {
   $app.innerHTML = `<div class="wrap">${header('잠시 문제가 생겼어요')}<div class="card"><p>${msg}</p><a class="btn ghost" href="#/">처음으로</a></div></div>`;
@@ -462,27 +462,28 @@ async function viewWrite(wid) {
       <div class="row between"><h3>이야기 ${i + 1}</h3>${i > 0 ? `<button type="button" class="btn sm danger" data-rm="${i}">이 이야기 빼기</button>` : ''}</div>
       <label>언제, 어떤 상황이었나요?</label>
       <textarea data-f="when" rows="2" maxlength="1500" placeholder="예: 작년 가을, 팀 프로젝트가 마감 직전에 크게 틀어졌을 때"></textarea>
-      <label>그때 ${N}님은 무엇을 했나요?</label>
+      <label>그때 저는 무엇을 했나요?</label>
       <textarea data-f="did" rows="4" maxlength="3000" placeholder="떠오르는 행동이나 말을 구체적으로 적어 주세요"></textarea>
       <label>그 모습이 당신이나 주변, 일에 어떤 영향을 주었나요?</label>
       <textarea data-f="impact" rows="3" maxlength="2000" placeholder="그 덕분에 달라진 것, 느낀 것"></textarea>
-      <label>그 장면에 드러난 ${N}님의 강점을 한두 단어로 표현한다면?</label>
+      <label>그 장면에 드러난 저의 강점을 한두 단어로 표현한다면?</label>
       <input type="text" data-f="word" maxlength="60" placeholder="예: 침착함, 끝까지 믿어 주는 마음">
     </div>`;
   }
 
   $app.innerHTML = `<div class="wrap">
-    ${header(`${name}님이 가장 빛났던 순간을 들려주세요`)}
+    ${header('제가 가장 빛났던 순간을 들려 주세요.', '', true)}
     <div class="card soft">
-      <p><b>${N}님</b>은 지금 더 좋은 자신의 모습을 찾는 작업을 하고 있습니다. 주변 사람들의 기억 속에서 '자신이 최고였던 모습'을 찾아보는 활동이에요.</p>
-      <p>${N}님이 가장 빛났던 순간, 최고의 모습을 보여 준 장면을 떠올려 보세요. 그때 무엇을 했는지, 그것이 어떤 변화를 만들었는지 구체적으로 적어 주시면 됩니다. 칭찬하는 말보다 <b>실제로 있었던 장면 하나</b>가 훨씬 큰 도움이 됩니다.</p>
+      <p>제가 늘 좋은 모습을 보여 드린 것은 아니라는 것을 압니다. 어떤 때는 제게 실망하신 때도 있었을 겁니다. 앞으로는 더 좋은 모습을 보여 드리고 싶어요. 그래서 저는 지금 더 좋은 제 모습을 찾는 작업을 하고 있습니다. 주변 사람들의 기억에서 저의 좋은 모습을 찾아 보는 활동입니다.</p>
+      <p>제가 가장 빛났던 순간, 멋졌던 일, 최고의 모습을 보여 준 장면을 생각해 주세요. 그때 무엇을 했는지, 그것이 어떤 변화를 만들었는지 구체적으로 적어 주시면 됩니다. 칭찬하는 말보다 <b>실제로 있었던 장면 하나</b>가 훨씬 큰 도움이 됩니다. 쑥스럽지만 꼭 부탁 드립니다.</p>
+      <p style="text-align:right; font-weight:600">— ${N} 드림</p>
       <p class="small muted" style="margin:0">이야기 한두 개면 충분하고, 10분 정도 걸립니다.${p.deadline ? ` <b>${fmtDeadline(p.deadline)}</b>까지 부탁드려요.` : ''}</p>
     </div>
     <details class="card">
       <summary>작성 예시 보기</summary>
       <div class="example">
         <b>상황</b>작년 가을, 고객사 발표를 이틀 앞두고 핵심 자료가 통째로 틀렸다는 걸 알게 됐을 때.
-        <b>한 일</b>다들 당황해서 서로 탓하기 시작했는데, 지은 님이 화이트보드에 남은 일을 하나씩 적고 "이것만 오늘 밤에 끝내면 됩니다"라며 역할을 나눴어요. 본인은 가장 어려운 분석 부분을 맡았고요.
+        <b>한 일</b>다들 당황해서 서로 탓하기 시작했는데, ${N} 님이 화이트보드에 남은 일을 하나씩 적고 "이것만 오늘 밤에 끝내면 됩니다"라며 역할을 나눴어요. 본인은 가장 어려운 분석 부분을 맡았고요.
         <b>영향</b>분위기가 금방 가라앉고 다들 자기 일에 집중했어요. 저도 그날 '위기 때 사람을 모으는 법'을 배웠습니다. 발표는 무사히 끝났어요.
         <b>강점 한마디</b>위기 속 침착함, 판을 정리하는 힘
       </div>
@@ -494,14 +495,14 @@ async function viewWrite(wid) {
           <label><input type="radio" name="anon" value="0" checked> 이름을 밝히고 쓸게요</label>
           <label><input type="radio" name="anon" value="1"> 익명으로 쓸게요</label>
         </div>
-        <div id="nameBox"><label for="wName">내 이름</label><input type="text" id="wName" maxlength="30" placeholder="예: 박민수"></div>
-        <label for="wRel">${N}님과의 관계</label>
+        <div id="nameBox"><label for="wName">작성자 이름</label><input type="text" id="wName" maxlength="30" placeholder="예: 박민수"></div>
+        <label for="wRel">저와의 관계</label>
         <select id="wRel"><option value="">선택해 주세요</option>${RELATIONS.map(r => `<option>${esc(r)}</option>`).join('')}</select>
       </div>
       <div id="stories"></div>
       <div class="row"><button type="button" class="btn ghost" id="addStory">＋ 이야기 하나 더 쓰기</button></div>
       <div class="card" style="margin-top:18px">
-        <p class="small muted" style="margin-bottom:12px">🔒 작성한 글은 암호화되어 저장되며, <b>${N}님과 담당 코치만</b> 읽을 수 있습니다. 익명을 고르면 이름은 저장되지 않습니다.</p>
+        <p class="small muted" style="margin-bottom:12px">🔒 작성한 글은 암호화되어 저장되며, <b>저와 담당 코치만</b> 읽을 수 있습니다. 익명을 고르면 이름은 저장되지 않습니다.</p>
         <button class="btn block" type="submit" id="wBtn">보내기</button>
         <p class="small muted center" id="wMsg" style="margin:10px 0 0"></p>
       </div>
@@ -554,7 +555,7 @@ async function viewWrite(wid) {
     const relation = qs('#wRel').value;
     const stories = readStories().filter(s => s.when || s.did || s.impact || s.word);
     if (!anon && !wname) { msg.textContent = '이름을 적거나 \'익명으로 쓸게요\'를 골라 주세요.'; qs('#wName').focus(); return; }
-    if (!stories.length || !stories[0].did) { msg.textContent = `'그때 ${name}님은 무엇을 했나요?'를 적어 주세요.`; const t = qs('.story-card [data-f=did]'); if (t) t.focus(); return; }
+    if (!stories.length || !stories[0].did) { msg.textContent = `'그때 저는 무엇을 했나요?'를 적어 주세요.`; const t = qs('.story-card [data-f=did]'); if (t) t.focus(); return; }
     const bad = stories.findIndex(s => !s.did);
     if (bad >= 0) { msg.textContent = `이야기 ${bad + 1}의 '무엇을 했나요?'를 적거나 그 이야기를 빼 주세요.`; return; }
     const noWord = stories.findIndex(s => !s.word);
@@ -572,10 +573,11 @@ async function viewWrite(wid) {
       sealed.at = at;
       await dbPost(`resp/${wid}`, sealed);
       LS.del(draftKey);
-      $app.innerHTML = `<div class="wrap">${header('고맙습니다')}
+      $app.innerHTML = `<div class="wrap">${header('고맙습니다', '', true)}
         <div class="card center">
           <div class="big-ok">🌿</div>
-          <p style="margin-top:14px">들려주신 이야기가 <b>${N}님</b>에게 잘 전해졌습니다.<br>${N}님이 자신의 가장 좋은 모습을 발견하는 데 소중한 선물이 될 거예요.</p>
+          <p style="margin-top:14px">들려주신 이야기가 제게 잘 전해졌습니다. 정말 고맙습니다.<br>제가 가장 좋은 모습을 찾는 데 소중한 선물이 될 거예요.</p>
+          <p style="font-weight:600">— ${N} 드림</p>
           <p class="small muted">다른 장면이 더 떠오르면 언제든 한 번 더 쓰셔도 됩니다.</p>
           <button class="btn ghost" id="again">이야기 하나 더 보내기</button>
         </div></div>`;
